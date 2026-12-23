@@ -39,6 +39,7 @@ await yargs
   .completion('shell-completion', 'Print completion script for .bashrc or .zshrc')
   .version(false)
   .demandCommand(1)
+  .strictCommands()
   .recommendCommands()
   .options(GLOBAL_OPTS)
   .env('EDGLY')

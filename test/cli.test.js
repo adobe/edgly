@@ -11,7 +11,7 @@
  */
 
 import assert from 'node:assert/strict';
-import { exec } from 'node:child_process';
+import { exec, spawnSync } from 'node:child_process';
 
 describe('cli', () => {
   it('edgly -h', (done) => {
@@ -20,5 +20,14 @@ describe('cli', () => {
       assert.ok(stdout.includes('Boost Fastly™️ VCL service development'));
       done();
     });
+  });
+
+  it('shows help and exits with status 1 for an unknown command', () => {
+    const { status, stdout, stderr } = spawnSync(process.execPath, ['src/index.js', 'something'], {
+      encoding: 'utf8',
+    });
+    assert.equal(status, 1);
+    assert.ok(stdout.includes('Boost Fastly™️ VCL service development'));
+    assert.ok(stderr.includes('something'));
   });
 });

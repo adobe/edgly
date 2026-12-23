@@ -75,7 +75,7 @@ async function cmd(...command) {
 }
 
 // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: accepted for now
-function rewriteTest(match, file, line) {
+export function rewriteTest(match, file, line) {
   const { label, target, comparison, value } = match.groups;
 
   if (target === 'clientFetch.status') {
@@ -115,7 +115,7 @@ function rewriteTest(match, file, line) {
   if (target === 'clientFetch.resp') {
     // clientFetch.resp includes "Content-Type: image/webp"
     if (comparison === 'includes') {
-      const m = value.match(/^"(.+):\s+(.*)"$/);
+      const m = value.match(/^"([^:]+):\s+(.*)"$/);
       if (m) {
         const header = m[1];
         const headerValue = m[2];
@@ -134,7 +134,7 @@ function rewriteTest(match, file, line) {
 
     // clientFetch.resp matches /fastly-io-info: .* odim=720x900 ofmt=webp/
     if (comparison === 'matches') {
-      const m = value.match(/^\/(.+): (.*)\/$/);
+      const m = value.match(/^\/([^:]+): (.*)\/$/);
       if (m) {
         const header = m[1];
         // if pattern ends with newline, we have to transform this into $ for matching end of header value
